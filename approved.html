@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approved</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            color: #11998e;
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .message {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .details-box {
+            background: #f0fdf4;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 2px solid #11998e;
+            text-align: left;
+        }
+
+        .details-box h3 {
+            color: #11998e;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+            color: #555;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .detail-value {
+            color: #11998e;
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(17, 153, 142, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(17, 153, 142, 0.6);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .success-message {
+            background: #ecfdf5;
+            color: #047857;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">✅</div>
+        <h1>Loan Approved!</h1>
+        <p class="message">Congratulations! Your loan application has been approved.</p>
+
+        {% if verified_email %}
+        <div style="background: #f0fdf4; padding: 12px; border-radius: 8px; margin-bottom: 25px; font-size: 13px; color: #047857; border-left: 4px solid #10b981;">
+            📧 Email: <strong>{{ verified_email }}</strong>
+        </div>
+        {% endif %}
+
+        <div class="success-message">
+            Your loan is ready for processing. Our team will contact you with further details soon.
+        </div>
+
+        <div class="details-box">
+            <h3>Application Summary</h3>
+            <div class="detail-item">
+                <span class="detail-label">Applicant Income:</span>
+                <span class="detail-value">{{ applicant_income }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Loan Amount:</span>
+                <span class="detail-value">{{ loan_amount }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Loan Term:</span>
+                <span class="detail-value">{{ loan_term }} months</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">CIBIL Score:</span>
+                <span class="detail-value">{{ cibil_score }}</span>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <a href="/" class="btn btn-secondary">← Back to Home</a>
+            <a href="/form" class="btn btn-primary">New Application →</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/logout" style="color: #999; text-decoration: none; font-size: 13px;">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

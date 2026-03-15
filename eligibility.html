@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Eligibility Checker</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 600px;
+            max-width: 95%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: #f8f9ff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button, .btn-link {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-back {
+            background: #f0f0f0;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: #e0e0e0;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            display: none;
+        }
+
+        .result.eligible {
+            background: #f0fdf4;
+            border: 2px solid #10b981;
+            color: #047857;
+        }
+
+        .result.ineligible {
+            background: #fef2f2;
+            border: 2px solid #f87171;
+            color: #dc2626;
+        }
+
+        .result h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .result-button {
+            display: inline-block;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .result-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .form-section {
+            display: block;
+        }
+
+        .form-section.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">📋</div>
+            <h1>Loan Eligibility Checker</h1>
+            <p class="subtitle">Quick check to see if you qualify for a loan</p>
+        </div>
+
+        <div class="info-box">
+            ✓ This quick assessment takes less than 2 minutes. Answer a few basic questions to check your eligibility.
+        </div>
+
+        <form id="eligibilityForm">
+            <div class="form-section" id="formSection">
+                <div class="form-group">
+                    <label for="annualIncome">What is your annual income? ($) *</label>
+                    <input type="number" id="annualIncome" name="annualIncome" placeholder="e.g., 50000" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cibilScore">What is your CIBIL credit score? *</label>
+                    <input type="number" id="cibilScore" name="cibilScore" placeholder="e.g., 650" min="0" max="900" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loanAmount">How much loan amount do you need? ($) *</label>
+                    <input type="number" id="loanAmount" name="loanAmount" placeholder="e.g., 200000" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="employmentStatus">Employment Status *</label>
+                    <select id="employmentStatus" name="employmentStatus" required>
+                        <option value="">Select Status</option>
+                        <option value="0">Self Employed</option>
+                        <option value="1">Employed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="education">Education *</label>
+                    <select id="education" name="education" required>
+                        <option value="">Select Education</option>
+                        <option value="0">Not Graduate</option>
+                        <option value="1">Graduate</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <a href="/" class="btn-link btn-back">← Back to Home</a>
+                    <button type="submit" class="btn-submit">Check Eligibility →</button>
+                </div>
+            </div>
+
+            <div class="result" id="resultSection">
+                <div id="resultContent"></div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('eligibilityForm');
+        const formSection = document.getElementById('formSection');
+        const resultSection = document.getElementById('resultSection');
+        const resultContent = document.getElementById('resultContent');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const annualIncome = parseFloat(document.getElementById('annualIncome').value);
+            const cibilScore = parseInt(document.getElementById('cibilScore').value);
+            const loanAmount = parseFloat(document.getElementById('loanAmount').value);
+            const employmentStatus = document.getElementById('employmentStatus').value;
+            const education = document.getElementById('education').value;
+
+            // Eligibility criteria
+            const minIncome = 20000;
+            const minCibilScore = 600;
+            const maxLoanToIncomeRatio = 10; // Loan should not exceed 10x annual income
+
+            let isEligible = true;
+            let reasons = [];
+
+            // Check eligibility
+            if (annualIncome < minIncome) {
+                isEligible = false;
+                reasons.push(`Your annual income ($${annualIncome.toLocaleString()}) is below the minimum required ($${minIncome.toLocaleString()})`);
+            }
+
+            if (cibilScore < minCibilScore) {
+                isEligible = false;
+                reasons.push(`Your CIBIL score (${cibilScore}) is below the minimum required (${minCibilScore})`);
+            }
+
+            const loanToIncomeRatio = loanAmount / annualIncome;
+            if (loanToIncomeRatio > maxLoanToIncomeRatio) {
+                isEligible = false;
+                reasons.push(`Your requested loan amount is too high compared to your income`);
+            }
+
+            // Show result
+            formSection.classList.add('hidden');
+            resultSection.style.display = 'block';
+
+            if (isEligible) {
+                resultSection.classList.remove('ineligible');
+                resultSection.classList.add('eligible');
+                resultContent.innerHTML = `
+                    <h3>✓ Great News! You're Eligible</h3>
+                    <p>Based on your information, you meet our eligibility criteria and can proceed with the full loan application.</p>
+                    <p style="font-size: 12px; color: #888; margin-top: 15px;">
+                        Annual Income: $${annualIncome.toLocaleString()} | 
+                        CIBIL Score: ${cibilScore} | 
+                        Requested Loan: $${loanAmount.toLocaleString()}
+                    </p>
+                    <a href="/email-verify" class="result-button">Apply Now →</a>
+                    <a href="/" class="result-button" style="background: #f0f0f0; color: #333; margin-left: 10px;">Back to Home</a>
+                `;
+            } else {
+                resultSection.classList.remove('eligible');
+                resultSection.classList.add('ineligible');
+                const reasonsList = reasons.map(r => `• ${r}`).join('<br>');
+                resultContent.innerHTML = `
+                    <h3>✗ You May Not Be Eligible</h3>
+                    <p>Based on your information, you don't currently meet our loan requirements:</p>
+                    <div style="text-align: left; background: rgba(220, 38, 38, 0.05); padding: 15px; border-radius: 8px; margin: 15px 0; font-size: 13px;">
+                        ${reasonsList}
+                    </div>
+                    <p style="font-size: 12px; margin-top: 15px;">
+                        💡 <strong>Suggestion:</strong> You may reapply once your financial profile improves.
+                    </p>
+                    <button onclick="location.reload()" class="result-button">Check Again</button>
+                    <a href="/" class="result-button" style="background: #f0f0f0; color: #333; margin-left: 10px;">Back to Home</a>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

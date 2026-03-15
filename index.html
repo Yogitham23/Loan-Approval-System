@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval Prediction</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            width: 500px;
+            max-width: 95%;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+            font-size: 28px;
+        }
+
+        label { display: block; margin: 12px 0 6px; font-weight: bold; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #4facfe;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #00f2fe; }
+
+        .result { text-align: center; margin-top: 25px; font-size: 20px; font-weight: bold; }
+        .approved { color: green; }
+        .rejected { color: red; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Loan Approval Prediction</h1>
+        <form action="/predict" method="POST">
+            <label>Gender</label>
+            <select name="gender">
+                <option value="0">Female</option>
+                <option value="1">Male</option>
+            </select>
+
+            <label>Married</label>
+            <select name="married">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Dependents</label>
+            <select name="dependents">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3+</option>
+            </select>
+
+            <label>Education</label>
+            <select name="education">
+                <option value="0">Not Graduate</option>
+                <option value="1">Graduate</option>
+            </select>
+
+            <label>Self Employed</label>
+            <select name="self_employed">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Applicant Income</label>
+            <input type="number" name="applicant_income" required>
+
+            <label>Coapplicant Income</label>
+            <input type="number" name="coapplicant_income" required>
+
+            <label>Loan Amount</label>
+            <input type="number" name="loan_amount" required>
+
+            <label>Loan Term (months)</label>
+            <input type="number" name="loan_term" required>
+
+            <label>CIBIL Score</label>
+            <input type="number" name="cibil_score" required>
+
+            <label>Property Area</label>
+            <select name="property_area">
+                <option value="0">Urban</option>
+                <option value="1">Semiurban</option>
+                <option value="2">Rural</option>
+            </select>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result {% if 'Approved' in prediction %}approved{% else %}rejected{% endif %}">
+                {{ prediction }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

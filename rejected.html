@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Rejected</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f85032 0%, #e73827 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #f85032;
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .message {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: #fef2f2;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 2px solid #f85032;
+            text-align: left;
+        }
+
+        .info-box p {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .details-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: left;
+            border: 1px solid #eee;
+        }
+
+        .details-box h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .detail-value {
+            color: #666;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f85032 0%, #e73827 100%);
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(248, 80, 50, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(248, 80, 50, 0.6);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .highlight {
+            color: #f85032;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">❌</div>
+        <h1>Loan Rejected</h1>
+        <p class="message">Unfortunately, your loan application has been rejected at this time.</p>
+
+        {% if verified_email %}
+        <div style="background: #fef2f2; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; color: #dc2626; border-left: 4px solid #f87171;">
+            📧 Email: <strong>{{ verified_email }}</strong>
+        </div>
+        {% endif %}
+
+        <div class="info-box">
+            <p>
+                <strong>What can you do?</strong>
+            </p>
+            <p>
+                We believe in transparency. Click below to see detailed reasons why your application was not approved. 
+                You may reapply after improving your financial profile.
+            </p>
+        </div>
+
+        <div class="details-box">
+            <h3>Application Summary</h3>
+            <div class="detail-item">
+                <span class="detail-label">Applicant Income:</span>
+                <span class="detail-value">{{ applicant_income_display }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Loan Amount:</span>
+                <span class="detail-value">{{ loan_amount_display }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Loan Term:</span>
+                <span class="detail-value">{{ loan_term }} months</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">CIBIL Score:</span>
+                <span class="detail-value">{{ cibil_score }}</span>
+            </div>
+        </div>
+
+        <form action="/rejection_reasons" method="POST" style="display: contents;">
+            <input type="hidden" name="applicant_income" value="{{ applicant_income }}">
+            <input type="hidden" name="coapplicant_income" value="{{ coapplicant_income }}">
+            <input type="hidden" name="loan_amount" value="{{ loan_amount }}">
+            <input type="hidden" name="loan_term" value="{{ loan_term }}">
+            <input type="hidden" name="cibil_score" value="{{ cibil_score }}">
+            <input type="hidden" name="gender" value="{{ gender }}">
+            <input type="hidden" name="married" value="{{ married }}">
+            <input type="hidden" name="dependents" value="{{ dependents }}">
+            <input type="hidden" name="education" value="{{ education }}">
+            <input type="hidden" name="self_employed" value="{{ self_employed }}">
+            <input type="hidden" name="property_area" value="{{ property_area }}">
+            
+            <div class="button-group">
+                <a href="/" class="btn btn-secondary">← Back to Home</a>
+                <button type="submit" class="btn btn-primary">View Details →</button>
+            </div>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/logout" style="color: #999; text-decoration: none; font-size: 13px;">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

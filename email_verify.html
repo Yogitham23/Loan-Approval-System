@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .container {
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .image-side {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        .image-side img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .image-side {
+                display: none;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: #f8f9ff;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button, .btn-link {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-back {
+            background: #f0f0f0;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: #e0e0e0;
+        }
+
+        .hidden-section {
+            display: none;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+
+        .hidden-section.active {
+            display: block;
+        }
+
+        .success-message {
+            background: #f0fdf4;
+            color: #047857;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #10b981;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #f87171;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .resend-btn {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .resend-btn:hover {
+            color: #764ba2;
+        }
+
+        .resend-btn:disabled {
+            color: #ccc;
+            cursor: not-allowed;
+            text-decoration: none;
+        }
+
+        .timer {
+            font-size: 12px;
+            color: #999;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <div class="header">
+            <div class="icon">✉️</div>
+            <h1>Email Verification</h1>
+            <p class="subtitle">Verify your email to proceed with loan application</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <!-- Step 1: Enter Email -->
+        <div id="emailStep" class="form-section">
+            <div class="info-box">
+                📧 We'll send a verification code to your email. Make sure to use a valid email address.
+            </div>
+
+            <form id="emailForm" method="POST">
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="button-group">
+                    <a href="/" class="btn-link btn-back">← Back to Home</a>
+                    <button type="submit" class="btn-submit">Send Code</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Step 2: Verify OTP -->
+        <div id="otpStep" class="hidden-section">
+            <div class="info-box">
+                🔐 Enter the 6-digit verification code sent to <strong><span id="displayEmail"></span></strong>
+            </div>
+
+            <form id="otpForm" method="POST">
+                <div class="form-group">
+                    <label for="otp">Verification Code *</label>
+                    <input type="text" id="otp" name="otp" placeholder="000000" maxlength="6" inputmode="numeric" required>
+                </div>
+
+                <div class="timer">
+                    Code expires in: <span id="timer">5:00</span>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" id="backBtn" class="btn-back">← Back</button>
+                    <button type="submit" class="btn-submit">Verify Code</button>
+                </div>
+
+                <button type="button" id="resendBtn" class="resend-btn" disabled>
+                    Resend Code (Resend in <span id="resendTimer">30</span>s)
+                </button>
+            </form>
+        </div>
+        </div>
+
+        <div class="image-side">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop" alt="Loan Approval">
+        </div>
+    </div>
+
+    <script>
+        const emailForm = document.getElementById('emailForm');
+        const otpForm = document.getElementById('otpForm');
+        const emailStep = document.getElementById('emailStep');
+        const otpStep = document.getElementById('otpStep');
+        const backBtn = document.getElementById('backBtn');
+        const resendBtn = document.getElementById('resendBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        let otpTimer = null;
+        let resendTimer = null;
+
+        // Handle email submission
+        emailForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+
+            try {
+                const response = await fetch('/send-verification-code', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showSuccess('Verification code sent to your email!');
+                    document.getElementById('displayEmail').textContent = email;
+                    emailStep.style.display = 'none';
+                    otpStep.classList.add('active');
+                    startOtpTimer();
+                    startResendTimer();
+                } else {
+                    showError(data.error || 'Failed to send verification code');
+                }
+            } catch (error) {
+                showError('An error occurred. Please try again.');
+            }
+        });
+
+        // Handle OTP submission
+        otpForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const otp = document.getElementById('otp').value;
+            const email = document.getElementById('email').value;
+
+            try {
+                const response = await fetch('/verify-email-code', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, otp })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showSuccess('Email verified successfully! Redirecting...');
+                    setTimeout(() => {
+                        window.location.href = '/form';
+                    }, 1500);
+                } else {
+                    showError(data.error || 'Invalid verification code');
+                }
+            } catch (error) {
+                showError('An error occurred. Please try again.');
+            }
+        });
+
+        // Back button
+        backBtn.addEventListener('click', () => {
+            otpStep.classList.remove('active');
+            emailStep.style.display = 'block';
+            clearInterval(otpTimer);
+            clearInterval(resendTimer);
+        });
+
+        // Resend code
+        resendBtn.addEventListener('click', async () => {
+            const email = document.getElementById('email').value;
+            try {
+                const response = await fetch('/send-verification-code', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+
+                if (response.ok) {
+                    showSuccess('New verification code sent!');
+                    document.getElementById('otp').value = '';
+                    startOtpTimer();
+                    startResendTimer();
+                } else {
+                    showError('Failed to resend code');
+                }
+            } catch (error) {
+                showError('An error occurred');
+            }
+        });
+
+        // Timer functions
+        function startOtpTimer() {
+            let seconds = 300; // 5 minutes
+            otpTimer = setInterval(() => {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                document.getElementById('timer').textContent = 
+                    `${mins}:${secs.toString().padStart(2, '0')}`;
+                seconds--;
+                if (seconds < 0) {
+                    clearInterval(otpTimer);
+                    document.getElementById('otp').disabled = true;
+                    showError('Verification code expired. Please send a new one.');
+                }
+            }, 1000);
+        }
+
+        function startResendTimer() {
+            let seconds = 30;
+            resendBtn.disabled = true;
+            resendTimer = setInterval(() => {
+                document.getElementById('resendTimer').textContent = seconds;
+                seconds--;
+                if (seconds < 0) {
+                    resendBtn.disabled = false;
+                    document.getElementById('resendTimer').textContent = '0';
+                    clearInterval(resendTimer);
+                }
+            }, 1000);
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            successMessage.classList.remove('show');
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.classList.add('show');
+            errorMessage.classList.remove('show');
+        }
+    </script>
+</body>
+</html>

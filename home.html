@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanFlow - Instant Loan Approval</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-brand {
+            font-size: 28px;
+            font-weight: 700;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-brand span {
+            font-size: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #667eea;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            align-items: center;
+        }
+
+        .hero-left {
+            color: white;
+        }
+
+        .hero-left h1 {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-left .subtitle {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: 700;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 50px;
+            height: 50px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #333;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 45px rgba(255, 215, 0, 0.6);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 18px 50px;
+            background: transparent;
+            color: #fff;
+            text-decoration: none;
+            border: 2px solid #fff;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 45px rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-right {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 450px;
+        }
+
+        .hero-card .icon {
+            font-size: 80px;
+            margin-bottom: 25px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-card h2 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .hero-card p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-left h1 {
+                font-size: 36px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px 30px;
+            }
+
+            .nav-links {
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo-brand">
+            <span>💰</span>
+            <span>LoanFlow</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="hero-container">
+            <!-- Left Side -->
+            <div class="hero-left">
+                <h1>Instant Loan <span class="highlight">Prediction</span></h1>
+                <p class="subtitle">
+                    Get instant loan decisions powered by advanced AI technology. 
+                    No hidden fees, no waiting periods. Just transparent lending.
+                </p>
+
+                <div class="button-group">
+                    <form action="/email-verify" method="GET" style="margin: 0;">
+                        <button type="submit" class="btn-primary">Apply Now →</button>
+                    </form>
+                    <a href="/eligibility" class="btn-secondary">Check Eligibility 📋</a>
+                </div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="hero-right">
+                <div class="hero-card">
+                    <div class="icon">🎯</div>
+                    <h2>Get Approved in 3 Steps</h2>
+                    <p>Apply for a loan quickly and easily with our streamlined process powered by machine learning.</p>
+                    
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">5min</div>
+                            <div class="stat-label">Avg Time</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" style="background: rgba(255, 255, 255, 0.1); padding: 60px 50px; color: white; text-align: center; backdrop-filter: blur(10px);">
+        <h2 style="font-size: 36px; margin-bottom: 30px;">About LoanFlow</h2>
+        <div style="max-width: 800px; margin: 0 auto; font-size: 16px; line-height: 1.8;">
+            <p style="margin-bottom: 20px;">
+                LoanFlow is a revolutionary loan approval platform that uses cutting-edge artificial intelligence 
+                and machine learning to process loan applications instantly.
+            </p>
+            <p style="margin-bottom: 20px;">
+                We believe in transparent, fair, and fast lending. Our AI model analyzes your financial profile 
+                comprehensively and provides detailed feedback on every decision.
+            </p>
+            <p>
+                Whether approved or rejected, you'll receive actionable insights to improve your financial health 
+                and future loan applications.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: rgba(0, 0, 0, 0.2); padding: 60px 50px; color: white; text-align: center;">
+        <h2 style="font-size: 36px; margin-bottom: 30px;">Get in Touch</h2>
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px;">
+                <div>
+                    <h3 style="font-size: 20px; margin-bottom: 15px;">📧 Email</h3>
+                    <p style="font-size: 16px;">support@loanflow.com</p>
+                </div>
+                <div>
+                    <h3 style="font-size: 20px; margin-bottom: 15px;">📞 Phone</h3>
+                    <p style="font-size: 16px;">1-800-LOAN-FLOW</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: rgba(0, 0, 0, 0.3); padding: 30px; text-align: center; color: rgba(255, 255, 255, 0.8); border-top: 1px solid rgba(255, 255, 255, 0.1);">
+        <p style="font-size: 14px;">© 2026 LoanFlow. All rights reserved. | Secure. Transparent. Fast.</p>
+    </footer>
+</body>
+</html>

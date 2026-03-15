@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rejection Reasons</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f85032 0%, #e73827 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 700px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            color: #f85032;
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .reasons-container {
+            margin-bottom: 35px;
+        }
+
+        .reason-item {
+            background: #fef2f2;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border-left: 5px solid #f85032;
+        }
+
+        .reason-title {
+            color: #f85032;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .reason-title:before {
+            content: "⚠ ";
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .reason-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .reason-suggestion {
+            background: #fff9f9;
+            padding: 12px;
+            border-radius: 6px;
+            color: #555;
+            font-size: 13px;
+            border-left: 3px solid #fbbf24;
+            margin-top: 10px;
+        }
+
+        .reason-suggestion strong {
+            color: #f85032;
+        }
+
+        .improvement-box {
+            background: #f0f9ff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 2px solid #3b82f6;
+        }
+
+        .improvement-box h3 {
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .improvement-box ul {
+            list-style: none;
+            color: #555;
+        }
+
+        .improvement-box li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .improvement-box li:before {
+            content: "→ ";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            background: #f0fdf4;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            color: #047857;
+            border: 2px solid #10b981;
+            margin-bottom: 30px;
+        }
+
+        .empty-message strong {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f85032 0%, #e73827 100%);
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(248, 80, 50, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(248, 80, 50, 0.6);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Rejection Reasons</h1>
+            <p class="subtitle">Here's why your loan application was not approved</p>
+        </div>
+
+        {% if reasons|length == 0 %}
+        <div class="empty-message">
+            <strong>No Rejection Reasons Found</strong>
+            <p>There was an issue retrieving your rejection details. Please contact our support team.</p>
+        </div>
+        {% else %}
+        <div class="reasons-container">
+            {% for reason in reasons %}
+            <div class="reason-item">
+                <div class="reason-title">{{ reason.title }}</div>
+                <div class="reason-description">{{ reason.description }}</div>
+                <div class="reason-suggestion">
+                    <strong>Suggestion:</strong> {{ reason.suggestion }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="improvement-box">
+            <h3>📈 How to Improve Your Application</h3>
+            <ul>
+                <li>Increase your CIBIL score by clearing outstanding debts</li>
+                <li>Improve your income or provide additional income documentation</li>
+                <li>Reduce the loan amount you're requesting</li>
+                <li>Add a co-applicant with a good credit history</li>
+                <li>Provide collateral or security against the loan</li>
+                <li>Maintain a stable employment record</li>
+            </ul>
+        </div>
+
+        <div class="button-group">
+            <a href="/" class="btn btn-secondary">← Back to Home</a>
+            <a href="/form" class="btn btn-primary">Reapply Now →</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/logout" style="color: #999; text-decoration: none; font-size: 13px;">Logout</a>
+        </div>
+    </div>
+</body>
+</html>
